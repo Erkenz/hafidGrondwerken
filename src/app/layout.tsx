@@ -1,33 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import Dock from "@/components/site/Dock";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+// Breedte-as nodig voor font-stretch: 112% op de koppen
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "TerraDigital | Dé Webpartner voor Grondwerkers & Sloopbedrijven",
-  description: "Moderne, converterende websites en portfolio-templates speciaal ontwikkeld voor grondverzetbedrijven, loonbedrijven, sloopwerken en bestratingsspecialisten.",
-  keywords: [
-    "website grondwerken",
-    "webdesign grondverzet",
-    "website kraanbedrijf",
-    "loonbedrijf website",
-    "sloopbedrijf website laten maken",
-    "bestrating website"
-  ],
-  authors: [{ name: "TerraDigital Web Studio" }],
+  metadataBase: new URL("https://hb3dprofileerwerken.be"),
+  title: {
+    default: "HB 3D Profileerwerken | Nauwkeurig 3D-profileren",
+    template: "%s | HB 3D Profileerwerken",
+  },
+  description:
+    "HB 3D Profileerwerken uit Maasmechelen werkt terreinen nauwkeurig af met GPS en total station. Profileren, funderingen, grondverzet en machineverhuur met machinist.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -36,13 +42,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" data-scroll-behavior="smooth" className={`${plusJakartaSans.variable}`}>
-      <body className="min-h-screen bg-[#080D1A] text-slate-100 font-sans antialiased flex flex-col selection:bg-amber-500 selection:text-black">
-        <Navbar />
-        <div className="flex-1">
+    <html lang="nl" className={`${inter.variable} ${archivo.variable}`}>
+      <body>
+        <Header />
+        <main id="main" tabIndex={-1}>
           {children}
-        </div>
+        </main>
         <Footer />
+        <Dock />
       </body>
     </html>
   );
